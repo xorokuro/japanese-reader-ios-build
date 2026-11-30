@@ -1,6 +1,6 @@
 # Japanese Reader (iOS) — notes for anyone working on this repo
 
-- **`main` is the app.** Start every change from the latest `main` (currently 3.12.0, build 69).
+- **`main` is the app.** Start every change from the latest `main` (currently 3.13.0, build 70).
   Do not start from older branches (`ruled-lines`, `grammar-tab`, `fix/…`, `claude/…`): they are
   snapshots of past versions, and building from one of them drops features such as the 文法 tab.
 - The app has five tabs: Read, Search, Library, **文法 (Grammar)** and **物語 (Stories)**. A build without the
@@ -22,6 +22,12 @@
   the app whenever the page is left and gives it to a page that has an older one (numbered snapshots), so the place
   read moves both ways and survives iOS clearing web storage. Scripts run through `JPReaderEvaluateInWorld`
   (WebViewBridge.m), never the Swift WebKit overlay. Tests: `--ui-story-local-fixture` (a tiny saved story).
+- 書籍 Books (`Books.swift`, Library → Books · 書籍): EPUB files picked in Files are unpacked (`EpubZip`, zlib raw inflate)
+  into Application Support/Books/<id>/ (out of backups; `books.json` lists them with the place read), and every chapter
+  of the reading order is joined into one page body, `book.body.html` (`BookHTML.body`: links, pictures and ids rewritten
+  to that page, the book's stylesheets dropped, furigana moved to `data-r`). `BookPage` serves it at `jpbook://book/…`
+  with page scripts off; the selection script and `BookHTML.positionScript` (where you are = the first paragraph on
+  screen) run in `selectionWorld`. Never put a book's text in this public repository: books are imported on the phone.
 - Bump `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` in `ios/project.yml` for every build the owner
   installs; the version shows at the bottom of Library.
 - Builds run on GitHub Actions (`.github/workflows/ios.yml`, manual dispatch). Run it on `main`.

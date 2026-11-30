@@ -2459,7 +2459,7 @@ struct ReaderHome: View {
     // MARK: - Library
 
     /// Section titles of Library, in page order (目次).
-    static let librarySections = ["Search keyboard", "Keyboard language", "Saved passages", "Offline dictionaries", "Dictionary search",
+    static let librarySections = ["Books · 書籍", "Search keyboard", "Keyboard language", "Saved passages", "Offline dictionaries", "Dictionary search",
                                   "Upside down · 倒過來", "Full screen · 全螢幕", "Keep a backup", "Translation"]
 
     private var libraryTab: some View {
@@ -2513,6 +2513,7 @@ struct ReaderHome: View {
     private var librarySettingsTop: AnyView {
         AnyView(Group {
                     appearanceLink
+                    booksLink
                     Section {
                         Toggle("Show keyboard when returning from definitions", isOn: $automaticallyShowSearchKeyboard)
                             .accessibilityIdentifier("automaticallyShowSearchKeyboard")
@@ -2653,6 +2654,33 @@ struct ReaderHome: View {
                 Toggle(item.name, isOn: Binding(get: { !model.disabledDictionaries.contains(item.id) }, set: { model.enableDictionary(item.id, enabled: $0) })).font(.footnote)
             }.onMove { model.moveDictionaries(from: $0, to: $1) }
         } header: { Text("Offline dictionaries · \(model.dictionaries.count)").textCase(nil).id("jump.Offline dictionaries") }
+    }
+
+    // MARK: - Books
+
+    /// 書籍: EPUB books imported from Files, read with the dictionary card (Books.swift).
+    private var booksLink: some View {
+        Section {
+            NavigationLink {
+                LazyPage { AnyView(BookShelfPage(style: style, margins: pageMargins, quietMenu: quietMenu,
+                                                 active: selectedTab == 2, typeface: readerTypeface,
+                                                 showSize: { sizeHUD = $0 }, hideSize: hideSizeHUD)) }
+            } label: {
+                HStack(spacing: 14) {
+                    Image(systemName: "book.closed")
+                        .font(.system(size: 20, weight: .regular))
+                        .foregroundStyle(accent)
+                        .frame(width: 34)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("Books · 書籍").font(.headline).foregroundStyle(ink)
+                        Text("EPUB books, read with the dictionary card")
+                            .font(.caption).foregroundStyle(style.secondary).lineLimit(1)
+                    }
+                }
+                .padding(.vertical, 4)
+            }
+            .accessibilityIdentifier("openBooks")
+        } header: { Text("Books · 書籍").textCase(nil).id("jump.Books · 書籍") }
     }
 
     // MARK: - Appearance
