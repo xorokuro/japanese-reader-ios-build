@@ -1,6 +1,6 @@
 # Japanese Reader (iOS) — notes for anyone working on this repo
 
-- **`main` is the app.** Start every change from the latest `main` (currently 3.13.1, build 71).
+- **`main` is the app.** Start every change from the latest `main` (currently 3.13.2, build 72).
   Do not start from older branches (`ruled-lines`, `grammar-tab`, `fix/…`, `claude/…`): they are
   snapshots of past versions, and building from one of them drops features such as the 文法 tab.
 - The app has five tabs: Read, Search, Library, **文法 (Grammar)** and **物語 (Stories)**. A build without the
@@ -58,6 +58,9 @@
   (`YohakuWeb.grammarRules`), measured in the lesson text size, not a pixel `@media` rule: the label column is
   8.5em, so at a large text size a pixel rule left it half the screen (iPad mini at 40: 9 characters a line).
   Two columns only while the content keeps about 24 characters a line.
+- The largest text size on every reading page (Read, dictionary pages, 文法, Books) is `TextResize.largest` (64).
+  Big type is held to the screen width but never below the text around it (`max(1em,min(…em,12vw))`: the lesson
+  title, a book's own 1.5em-and-up classes), so a word with furigana, which cannot break, still fits a phone at 64.
 - `YohakuDesign` (the app-wide "current design") is set by `ReaderStyle.resolve` and read by fonts. Anything
   that only needs to look a style up passes `activate: false`; dictionary pages get their theme passed in
   (`DictionaryPage.themed`) instead of reading the global.

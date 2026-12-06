@@ -109,7 +109,7 @@ enum GrammarLessonStyle {
 html,body{margin:0;padding:0;background:var(--g-bg);color:var(--g-ink);overscroll-behavior:contain;overflow-anchor:none}
 body{font:400 var(--g-size)/1.78 var(--g-zh);-webkit-text-size-adjust:none;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;
  padding:var(--g-pad) var(--g-pad) 60px;-webkit-user-select:text;user-select:text}
-.wrap{max-width:760px;margin:0 auto}
+.wrap{max-width:760px;margin:0 auto;overflow-wrap:anywhere}
 p{margin:0 0 .5em}
 b,strong{font-weight:700}
 a{color:var(--g-accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--g-accent) 45%,transparent)}
@@ -127,7 +127,7 @@ header.h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;
  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='8'%3E%3Cpath d='M0 4 Q7.5 -1.2 15 4 T30 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center/30px 8px}
 .badge{display:inline-block;font:600 .82em/1 var(--g-title);color:var(--g-on-accent);background:var(--g-accent);
  padding:7px 11px 6px;border-radius:var(--g-wobble2);transform:rotate(-4deg);box-shadow:2px 3px 0 -1px var(--g-shade);letter-spacing:.06em}
-h1{font:600 1.72em/1.45 var(--g-title);margin:.35em 0 .1em;letter-spacing:.01em}
+h1{font:600 1.72em/1.45 var(--g-title);font-size:max(1em,min(1.72em,12vw));margin:.35em 0 .1em;letter-spacing:.01em}
 h1 rt{font-family:var(--g-zh)}
 .hsub{color:var(--g-muted);font-size:.9em;line-height:1.65}
 .revision-note{display:inline-block;margin-top:10px!important;font:600 11.5px/1.4 var(--g-zh)!important;color:var(--g-muted)!important;

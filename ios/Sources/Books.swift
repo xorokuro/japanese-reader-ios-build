@@ -536,6 +536,9 @@ hr{border:none;border-top:1px solid var(--g-line);margin:1.4em 0}
 .font-1em10{font-size:1.1em}.font-1em20{font-size:1.2em}.font-1em30{font-size:1.3em}.font-1em40{font-size:1.4em}.font-1em50{font-size:1.5em}
 .font-1em60{font-size:1.6em}.font-1em70{font-size:1.7em}.font-1em80{font-size:1.8em}.font-1em90{font-size:1.9em}.font-2em00{font-size:2em}
 .font-2em50{font-size:2.5em}.font-3em00{font-size:3em}
+/* At a very large text size on a narrow screen a book's own big type is held to the screen width (never below the
+   text around it), so a word with furigana, which cannot break, still fits. */
+.font-1em50{font-size:max(1em,min(1.5em,12vw))}.font-1em60{font-size:max(1em,min(1.6em,12vw))}.font-1em70{font-size:max(1em,min(1.7em,12vw))}.font-1em80{font-size:max(1em,min(1.8em,12vw))}.font-1em90{font-size:max(1em,min(1.9em,12vw))}.font-2em00{font-size:max(1em,min(2em,12vw))}.font-2em50{font-size:max(1em,min(2.5em,12vw))}.font-3em00{font-size:max(1em,min(3em,12vw))}
 .h-indent-1em{padding-inline-start:1em}.h-indent-2em{padding-inline-start:2em}.h-indent-3em{padding-inline-start:3em}
 .h-indent-4em{padding-inline-start:4em}.h-indent-5em{padding-inline-start:5em}.h-indent-6em{padding-inline-start:6em}
 .h-indent-7em{padding-inline-start:7em}.h-indent-8em{padding-inline-start:8em}.h-indent-9em{padding-inline-start:9em}.h-indent-10em{padding-inline-start:10em}
@@ -889,7 +892,7 @@ struct BookReaderScreen: View {
             BookPage(html: html, folder: store.folder(of: book), textSize: textSize, position: book.position,
                      bottomInset: peekVisible ? FrameReader.cover(of: pageFrame, by: cardFrame, fallback: 300) : 0,
                      quietMenu: quietMenu,
-                     resize: TextResize(value: textSize, range: 13...40,
+                     resize: TextResize(value: textSize, range: 13...TextResize.largest,
                                         set: { textSize = $0; showSize(Int($0)) },
                                         ended: hideSize),
                      margins: margins,

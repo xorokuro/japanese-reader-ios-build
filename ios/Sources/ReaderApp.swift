@@ -1552,7 +1552,7 @@ struct ReaderHome: View {
                                ruleColor: UIColor(style.paperRule).withAlphaComponent(min(1, (style.isDark ? 0.30 : 0.26) * ruleStrength)),
                                ruleWidth: CGFloat(1.5 * ruleThickness),
                                marginColor: UIColor(style.isFable ? style.spark : accent).withAlphaComponent(style.isFable ? 0.42 : 0.38),
-                               resize: TextResize(value: readerTextSize, range: 16...48,
+                               resize: TextResize(value: readerTextSize, range: 16...TextResize.largest,
                                                   set: { readerTextSize = $0; sizeHUD = Int($0) },
                                                   ended: hideSizeHUD),
                                saveOffset: { model.readerOffset = $0 }) { word in
@@ -2870,7 +2870,7 @@ struct ReaderHome: View {
                             Spacer()
                             Text("\(Int(readerTextSize)) pt").foregroundStyle(style.secondary).monospacedDigit()
                         }
-                        Slider(value: $readerTextSize, in: 16...48, step: 1)
+                        Slider(value: $readerTextSize, in: 16...TextResize.largest, step: 1)
                     }
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {

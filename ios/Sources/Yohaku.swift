@@ -815,7 +815,7 @@ html:root body :is(con_table>accent){border-radius:0!important}
 /* One text size everywhere (only the title is larger, furigana smaller):
    secondary text differs by colour, never by size. Also beats sizes written
    into the lesson files. */
-section *:not(rt),header.h .hsub,header.h .revision-note,footer,footer *{font-size:1em!important}
+section *:not(rt),header.h .hsub,header.h .revision-note,footer,footer *:not(rt){font-size:1em!important}
 .zh,.sn,.setsu .sn,.ety,h2 small{color:var(--y-muted)}
 html,body{background:var(--y-paper) var(--y-grain) repeat;background-size:48px 48px;background-blend-mode:overlay}
 rt{color:var(--y-muted)}
@@ -829,7 +829,7 @@ header.h::after{content:"";position:absolute;left:0;right:0;bottom:0;top:auto;he
 .badge{position:absolute;right:0;top:18px;width:66px;height:66px;padding:0;border-radius:0;display:flex;align-items:center;justify-content:center;
  background:transparent;color:var(--y-line);font:700 20px/1 var(--y-latin);letter-spacing:0;transform:none;box-shadow:none}
 .badge::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--y-line);-webkit-mask:var(--y-ring) center/100% 100% no-repeat;mask:var(--y-ring) center/100% 100% no-repeat}
-h1{font:800 2.2em/1.18 var(--g-jp);margin:0 0 .3em;letter-spacing:0;color:var(--y-ink)}
+h1{font:800 2.2em/1.18 var(--g-jp);font-size:max(1em,min(2.2em,12vw));margin:0 0 .3em;letter-spacing:0;color:var(--y-ink)}
 h1 rt{font-family:var(--g-zh)}
 .hsub{color:var(--y-ink);font-size:.95em;font-weight:700;line-height:1.6}
 .revision-note{background:var(--y-sage)!important;color:#1A1A18!important;border-radius:0!important;font-family:var(--g-zh)!important}

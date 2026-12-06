@@ -540,7 +540,7 @@ struct GrammarLessonScreen: View {
                                   initialOffset: grammar.offsets[entry.id] ?? .zero,
                                   bottomInset: peekVisible ? FrameReader.cover(of: pageFrame, by: cardFrame, fallback: 300) : 0,
                                   quietMenu: quietMenu,
-                                  resize: TextResize(value: textSize, range: 13...40,
+                                  resize: TextResize(value: textSize, range: 13...TextResize.largest,
                                                      set: { textSize = $0; showSize(Int($0)) },
                                                      ended: hideSize),
                                   margins: margins,

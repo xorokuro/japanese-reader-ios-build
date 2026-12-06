@@ -7,6 +7,10 @@ struct TextResize {
     var range: ClosedRange<Double>
     var set: (Double) -> Void
     var ended: () -> Void = {}
+
+    /// The largest text size on every reading page (Read, dictionary pages, 文法, Books), by pinch or slider.
+    /// 40 (48 on Read) was too small on an iPad mini held at a distance.
+    static let largest: Double = 64
 }
 
 /// Two fingers swiping up (or pinching out) makes the text bigger; swiping down
