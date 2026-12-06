@@ -843,8 +843,12 @@ section>h2::before{content:counter(ysec,decimal-leading-zero);display:inline-blo
 h2 small{display:inline;margin:0 0 0 .7em;background:none;font:400 .82em/1.4 var(--g-zh);color:var(--y-muted);letter-spacing:0}
 section>*:not(h2){min-width:0}
 h2+*{margin-top:0}
-/* Wide screens (iPad, landscape): the two-column table, label on the left. */
-@media (min-width:620px){
+/* Room enough (iPad at an everyday text size): the two-column table, label on the left. The room is measured
+   in the text size (em) of the lesson's box, not in screen pixels: the label column is 8.5em, so with large
+   text a pixel rule gave it half the screen (iPad mini at 40). Now the page goes two-column only while the
+   content column keeps about 24 characters a line, and stays one column otherwise. */
+.wrap{container-type:inline-size}
+@container (min-width:34em){
  section{display:grid;grid-template-columns:8.5em minmax(0,1fr);column-gap:14px}
  section>h2,h2{grid-column:1;grid-row:1 / span 40;margin:0}
  section>h2::before{display:block;margin:0}

@@ -1,6 +1,6 @@
 # Japanese Reader (iOS) — notes for anyone working on this repo
 
-- **`main` is the app.** Start every change from the latest `main` (currently 3.13.0, build 70).
+- **`main` is the app.** Start every change from the latest `main` (currently 3.13.1, build 71).
   Do not start from older branches (`ruled-lines`, `grammar-tab`, `fix/…`, `claude/…`): they are
   snapshots of past versions, and building from one of them drops features such as the 文法 tab.
 - The app has five tabs: Read, Search, Library, **文法 (Grammar)** and **物語 (Stories)**. A build without the
@@ -54,6 +54,10 @@
 - Do not add `CADisableMinimumFrameDurationOnPhone` to `Info.plist` (it lets the page turn run at 120 Hz;
   without it the turn runs at 60). With the key, a lesson or definition page came up blank in 3 of 12 full
   simulator test runs; without it, 0 of 9, and 0 of 4 on the code before the page turn.
+- Grammar lessons in the Yohaku look go two-column (label left) by `@container (min-width:34em)` on `.wrap`
+  (`YohakuWeb.grammarRules`), measured in the lesson text size, not a pixel `@media` rule: the label column is
+  8.5em, so at a large text size a pixel rule left it half the screen (iPad mini at 40: 9 characters a line).
+  Two columns only while the content keeps about 24 characters a line.
 - `YohakuDesign` (the app-wide "current design") is set by `ReaderStyle.resolve` and read by fonts. Anything
   that only needs to look a style up passes `activate: false`; dictionary pages get their theme passed in
   (`DictionaryPage.themed`) instead of reading the global.
